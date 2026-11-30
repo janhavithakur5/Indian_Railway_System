@@ -55,8 +55,48 @@ seat_number = [1, 2, 3, 4, 5]
 # print(f"\nIs passenger senior citizen? {is_senior}")
 
 # Logical Operators
-has_ticket = True
-has_id_proof = True
-can_board = has_ticket and has_id_proof
+# has_ticket = True
+# has_id_proof = True
+# can_board = has_ticket and has_id_proof
 
-print(f"can Board Train? {can_board}")
+# print(f"can Board Train? {can_board}")
+
+# Control Flow - If Statement
+# Age based pricing
+
+# age = int(input("Enter passenger age: "))
+
+# if age < 5:
+#     price = 0
+#     category = "Infant (Free)"
+# elif age < 12:
+#     price = 750
+#     category = "Child (50% discount)"
+# elif age >= 60:
+#     price = 1200
+#     category = "Senior Citizen (20% discount)"
+# else:
+#     price = 1500
+#     category = "Adult"
+
+# print(f"Category: {category}")
+# print(f"Ticket Price: ₹{price}")
+
+# For Loop - Display available trains
+
+# trains = [
+#     {"name": "Rajdhani Express",
+#      "number": "12301",
+#      "destination": "New Delhi"},
+#     {"name": "Shatabi Express",
+#      "number": "12001",
+#      "destination": "Chennai"},
+#     {"name": "Duronto Express",
+#      "number": "12291",
+#      "destination": "Mumbai"},
+# ]
+
+# print("Available Trains: ")
+# for train in trains:
+#     print(f"{train['number']} -{train['name']} to {train['destination']} ")
+
