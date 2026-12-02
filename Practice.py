@@ -80,3 +80,100 @@ seat_number = [ 1, 2, 3, 4, 5, 6 ]
 #         count += 1
 
 # print("Number of Vowels: ",count)
+
+# While Loop......
+
+# i = 1
+# while i <= 10:
+#     print(i)
+#     i += 1
+
+# i = 1
+# total = 0
+# while i <= 10:
+#     total += i
+#     i += 1
+# print("Total: ",total)
+
+# num = 12345
+# reverse = 0
+
+# while num > 0:
+#     digit = num % 10
+#     reverse = reverse * 10 + digit
+#     num //= 10
+# print("Reverse number: ",reverse)
+
+
+# num = 123456
+# count = 0
+# while num > 0:
+#     num //= 10
+#     count += 1
+# print("The number of digit: ",count)
+
+# correct_number = 7
+# guess = int(input("Enter a number: "))
+
+# while guess != correct_number:
+#     print("Wrong Number!!")
+
+#     guess = int(input("Enter a number: "))
+# print("Correct Guess!!")
+
+#  Loop Control Statements
+
+# for i in range(20):
+#     if i == 12:
+#         break
+#     print(i)
+
+# for i in range(20):
+#     if i == 12:
+#         continue
+#     print(i)
+
+# def greet():
+#     print("Hello Mister/Miss!!")
+
+# greet()
+
+# def greet():
+#     name = input("Enter Your Name!: ")
+#     print(f"Hello! {name}! How are you?")
+
+# greet()
+
+# def greet(name):
+#     print(f"Hello! {name}! How are you?")
+
+# greet("Coco")
+
+# overloading
+# def greet(name="Guest"):
+#     print(f"Hello! {name}! How are you?")
+# greet("Coco")
+
+def welcome():
+    print("Welcome to the Professional Course!!")
+    print("Lets Learn Data Science!! ")
+welcome()
+
+def age_verification():
+    age = int(input("Enter your age: "))
+
+    if age>=18:
+        print("Application for the License!!")
+    else:
+        print("Try Again Next Time")
+age_verification()
+
+def login(user_name):
+    password = input("Enter your password: ")
+    while password != "j@n#@v!":
+        print("Wrong Password!")
+        password = input("Enter Your Password!: ")
+
+    else:
+        print(f"Hello! {user_name}")
+login("Coco")
