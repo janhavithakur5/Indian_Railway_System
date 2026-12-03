@@ -154,26 +154,63 @@ seat_number = [ 1, 2, 3, 4, 5, 6 ]
 #     print(f"Hello! {name}! How are you?")
 # greet("Coco")
 
-def welcome():
-    print("Welcome to the Professional Course!!")
-    print("Lets Learn Data Science!! ")
-welcome()
+# def welcome():
+#     print("Welcome to the Professional Course!!")
+#     print("Lets Learn Data Science!! ")
+# welcome()
 
-def age_verification():
-    age = int(input("Enter your age: "))
+# def age_verification():
+#     age = int(input("Enter your age: "))
 
-    if age>=18:
-        print("Application for the License!!")
-    else:
-        print("Try Again Next Time")
-age_verification()
+#     if age>=18:
+#         print("Application for the License!!")
+#     else:
+#         print("Try Again Next Time")
+# age_verification()
 
-def login(user_name):
-    password = input("Enter your password: ")
-    while password != "j@n#@v!":
-        print("Wrong Password!")
-        password = input("Enter Your Password!: ")
+# def login(user_name):
+#     password = input("Enter your password: ")
+#     while password != "j@n#@v!":
+#         print("Wrong Password!")
+#         password = input("Enter Your Password!: ")
 
-    else:
-        print(f"Hello! {user_name}")
-login("Coco")
+#     else:
+#         print(f"Hello! {user_name}")
+# login("Coco")
+
+
+def add(a,b):
+    return a+b
+
+def multiply(x,y):
+    print(x*y)
+
+add(2,3)
+multiply(2,3)
+
+print("Add:",add(2,3))
+print("Multiply:",multiply(2,3))
+
+def student(name,age):
+    print(f"{name} is {age} years old!")
+
+
+student(age=21,name="Janhavi")
+
+def total_score(*marks):
+    print("Marks:",marks)
+    print("Total Score:",sum(marks))
+    import numpy as np
+    print("Percentage:",np.mean(marks))
+total_score(85,97,99)
+
+def employee_details(**details):
+    for key,value in details.items():
+        print(key,":",value)
+
+employee_details(
+    Emp_name="Janhavi",
+    Age = 21,
+    Department= "IT",
+    Salary ="40k"
+)
