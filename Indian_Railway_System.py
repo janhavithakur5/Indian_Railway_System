@@ -147,23 +147,113 @@ seat_number = [1, 2, 3, 4, 5]
 # print(f"Price for {distance}km in {class_type}:₹{price}")
 
 # Ticket Booking
-def book_ticket(passenger_name,age,destination,class_type = "Sleeper"):
-    ticket = {
-        "Passenger Name":passenger_name,
-        "Age":age,
-        "Destination":destination,
-        "Booking ID":f"BK{hash(passenger_name)% 10000:04d}"
-    }
-    return ticket
+# def book_ticket(passenger_name,age,destination,class_type = "Sleeper"):
+#     ticket = {
+#         "Passenger Name":passenger_name,
+#         "Age":age,
+#         "Destination":destination,
+#         "Booking ID":f"BK{hash(passenger_name)% 10000:04d}"
+#     }
+#     return ticket
 
-def get_passenger_details(*args,**kwargs):
-    print("Positional arguments:",args)
-    print("Keyword arguments:",kwargs)
+# def get_passenger_details(*args,**kwargs):
+#     print("Positional arguments:",args)
+#     print("Keyword arguments:",kwargs)
 
-ticket1 = book_ticket("Murti Sawant",22,"Mumbai")
-ticket2 = book_ticket("Neha Sardar",21,"Delhi","AC 3 Tier")
+# ticket1 = book_ticket("Murti Sawant",22,"Mumbai")
+# ticket2 = book_ticket("Neha Sardar",21,"Delhi","AC 3 Tier")
 
-print("\nTicket 1:",ticket1)
-print("Ticket 2:",ticket2)
+# print("\nTicket 1:",ticket1)
+# print("Ticket 2:",ticket2)
 
-get_passenger_details("Murti Sawant",22,"Mumbai",class_type ="Sleeper",meal_preference = "Veg")
+# get_passenger_details("Murti Sawant",22,"Mumbai",class_type ="Sleeper",meal_preference = "Veg")
+
+# Trains details using build in function
+# train = [
+#     {"name":"Rajdhani","Price":2500,"Duration":16},
+#     {"name":"Shatabdi","Price":1500,"Duration":8},
+#     {"name":"Duronto","Price":2000,"Duration":26},
+# ]
+
+# #  map'
+# train_names = list(map(lambda x: x['name'], train ))
+# print(f"\nTrain Names: {train_names}")
+
+# # Filter
+# affordable_trains = list(filter(lambda x: x['Price'] < 2200, train ))
+# print("Affordable Trains: ",[t["name"] for t in affordable_trains])
+
+# # sorted
+# sorted_by_price = sorted(train,key=lambda x: x["Price"])
+# print("Sorted by Price: ",[t["name"]for t in sorted_by_price])
+
+# class Train:
+#     def __init__(self,train_number,name,source,destination,total_seats):
+#         self.train_number = train_number
+#         self.name = name
+#         self.source =source
+#         self.destination = destination
+#         self.total_seats =total_seats
+#         self.available_seats = total_seats
+
+#     def display_info(self):
+#         print(f"{self.train_number} - {self.name}")
+#         print(f"Route:{self.source} to {self.destination}")
+#         print(f"Available Seats: {self.available_seats}/{self.total_seats}")
+
+#     def book_seats(self):
+#         if self.available_seats >0:
+#             self.available_seats -= 1
+#             return True
+#         return False
+
+# train1 = Train(12301,"Rajdhani Express","Howrah","New Delhi",500)
+# train2 = Train(12001,"Shatabdi Express","Chennai","Bangalore",400)
+
+# print("==Train Information==")
+# train1.display_info()
+# print()
+# train2.display_info
+
+# print("\n==Booking Tickets==")
+
+# if train1.book_seats():
+#     print("Seat Booked successfully in Rajdhani Express!")
+#     train1.display_info()
+
+
+class Train:
+    def __init__(self,train_number,name,source,destination):
+        self.train_number = train_number
+        self.name = name
+        self.source =source
+        self.destination = destination
+
+    def get_info(self):
+        return f"{self.train_number} - {self.name}"
+
+class ExpressTrain(Train):
+    def __init__(self, train_number, name, source, destination,max_speed):
+        super().__init__(train_number, name, source, destination)
+        self.max_speed = max_speed
+
+    def get_info(self):
+        base_info = super().get_info()
+        return f"{base_info} (Max Speed: {self.max_speed} km/h)"
+
+
+class PassengerTrain(Train):
+    def __init__(self, train_number, name, source, destination,stops):
+        super().__init__(train_number, name, source, destination)
+        self.stops = stops
+
+    def get_info(self):
+        base_info = super().get_info()
+        return f"{base_info} (Stops: {len(self.stops)})"
+
+express =  ExpressTrain(12301,"Rajdhani Express","Howrah","New Delhi",130)
+passenger = PassengerTrain(11001,"Intercity Express","Mumbai","Pune",["Lonavla","Khandala"])
+
+print("==Train Types==")
+print(f"Express Train: {express.get_info()}")
+print(f"Passenger Train: {passenger.get_info()}")

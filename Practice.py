@@ -179,38 +179,58 @@ seat_number = [ 1, 2, 3, 4, 5, 6 ]
 # login("Coco")
 
 
-def add(a,b):
-    return a+b
+# def add(a,b):
+#     return a+b
 
-def multiply(x,y):
-    print(x*y)
+# def multiply(x,y):
+#     print(x*y)
 
-add(2,3)
-multiply(2,3)
+# add(2,3)
+# multiply(2,3)
 
-print("Add:",add(2,3))
-print("Multiply:",multiply(2,3))
+# print("Add:",add(2,3))
+# print("Multiply:",multiply(2,3))
 
-def student(name,age):
-    print(f"{name} is {age} years old!")
+# def student(name,age):
+#     print(f"{name} is {age} years old!")
 
 
-student(age=21,name="Janhavi")
+# student(age=21,name="Janhavi")
 
-def total_score(*marks):
-    print("Marks:",marks)
-    print("Total Score:",sum(marks))
-    import numpy as np
-    print("Percentage:",np.mean(marks))
-total_score(85,97,99)
+# def total_score(*marks):
+#     print("Marks:",marks)
+#     print("Total Score:",sum(marks))
+#     import numpy as np
+#     print("Percentage:",np.mean(marks))
+# total_score(85,97,99)
 
-def employee_details(**details):
-    for key,value in details.items():
-        print(key,":",value)
+# def employee_details(**details):
+#     for key,value in details.items():
+#         print(key,":",value)
 
-employee_details(
-    Emp_name="Janhavi",
-    Age = 21,
-    Department= "IT",
-    Salary ="40k"
-)
+# employee_details(
+#     Emp_name="Janhavi",
+#     Age = 21,
+#     Department= "IT",
+#     Salary ="40k"
+# )
+
+
+class myclass:
+    total_students = 9
+
+    def __init__(self,name,age):
+        self.name=name
+        self.age=age
+
+    def info(self):
+        print(f"{self.name} is {self.age} years old!")
+stdl=myclass("Neha",22)
+std2=myclass("Murti",22)
+std3=myclass("Janhavi",21)
+std1.info()
+std1.total_students
+std2.total_students
+myclass.total_students
+print(std1
+        
