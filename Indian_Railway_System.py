@@ -222,38 +222,168 @@ seat_number = [1, 2, 3, 4, 5]
 #     train1.display_info()
 
 
-class Train:
-    def __init__(self,train_number,name,source,destination):
-        self.train_number = train_number
-        self.name = name
-        self.source =source
-        self.destination = destination
+# Inheritance 
 
-    def get_info(self):
-        return f"{self.train_number} - {self.name}"
+# class Train:
+#     def __init__(self,train_number,name,source,destination):
+#         self.train_number = train_number
+#         self.name = name
+#         self.source =source
+#         self.destination = destination
 
-class ExpressTrain(Train):
-    def __init__(self, train_number, name, source, destination,max_speed):
-        super().__init__(train_number, name, source, destination)
-        self.max_speed = max_speed
+#     def get_info(self):
+#         return f"{self.train_number} - {self.name}"
 
-    def get_info(self):
-        base_info = super().get_info()
-        return f"{base_info} (Max Speed: {self.max_speed} km/h)"
+# class ExpressTrain(Train):
+#     def __init__(self, train_number, name, source, destination,max_speed):
+#         super().__init__(train_number, name, source, destination)
+#         self.max_speed = max_speed
+
+#     def get_info(self):
+#         base_info = super().get_info()
+#         return f"{base_info} (Max Speed: {self.max_speed} km/h)"
 
 
-class PassengerTrain(Train):
-    def __init__(self, train_number, name, source, destination,stops):
-        super().__init__(train_number, name, source, destination)
-        self.stops = stops
+# class PassengerTrain(Train):
+#     def __init__(self, train_number, name, source, destination,stops):
+#         super().__init__(train_number, name, source, destination)
+#         self.stops = stops
 
-    def get_info(self):
-        base_info = super().get_info()
-        return f"{base_info} (Stops: {len(self.stops)})"
+#     def get_info(self):
+#         base_info = super().get_info()
+#         return f"{base_info} (Stops: {len(self.stops)})"
 
-express =  ExpressTrain(12301,"Rajdhani Express","Howrah","New Delhi",130)
-passenger = PassengerTrain(11001,"Intercity Express","Mumbai","Pune",["Lonavla","Khandala"])
+# express =  ExpressTrain(12301,"Rajdhani Express","Howrah","New Delhi",130)
+# passenger = PassengerTrain(11001,"Intercity Express","Mumbai","Pune",["Lonavla","Khandala"])
 
-print("==Train Types==")
-print(f"Express Train: {express.get_info()}")
-print(f"Passenger Train: {passenger.get_info()}")
+# print("==Train Types==")
+# print(f"Express Train: {express.get_info()}")
+# print(f"Passenger Train: {passenger.get_info()}")
+
+# Encapsulation
+
+# class BankAccount:
+#     def __init__(self,account_number,initial_balance=0):
+#         self._account_number = account_number #protected attribute
+#         self.__balance = initial_balance      #privet attribute
+
+#     @property
+#     def balance(self):
+#         return self.__balance
+
+#     @property
+#     def account_number(self):
+#         return self._account_number
+
+#     def deposite(self,amount):
+#         if amount > 0:
+#             self.__balance += amount
+#             print(f"Deposited Amount: ₹{amount}. New Balance: ₹{self.__balance}")
+#         else:
+#             print("Invalid Amount!!")
+
+#     def withdraw(self,amount):
+#         if 0 < amount <= self.__balance:
+#             self.__balance -= amount
+#             print(f"Withdrawn Amount: ₹{amount}. New Balance: ₹{self.__balance}")
+#         else:
+#             print("Invalid withdrawwal or insufficient funds!!")
+
+# print("==Bank Account==")
+
+# account = BankAccount("IR123456789")
+# account.deposite(1000)
+# account.withdraw(550)
+# account._account_number
+# print("Current Balance: ₹",account.balance)
+
+# class Ticket:
+#     def __init__(self,passenger_name,train_number,seat_number):
+#         self.__passenger_name = passenger_name
+#         self.__train_number = train_number
+#         self.__seat_number = seat_number
+#         self.__is_confirmed = False
+
+#     def confirm_ticket(self):
+#         self.__is_confirmed = True
+
+#     def Details(self):
+#         status = "Confirmed" if self.__is_confirmed else "Pending"
+#         return {
+#             "Passenger: ":self.__passenger_name,
+#             "Train: ":self.__train_number,
+#             "Seat_Number: ":self.__seat_number,
+#             "Status: ":status
+#         }
+
+# print("\n== Ticket ==")
+# ticket = Ticket("Janhavi Thakur",12301,"A5")
+# print("Before Confirmation: ",ticket.Details())
+# ticket.confirm_ticket()
+# print("After Confirmation: ",ticket.Details())
+
+# polymorphism
+
+# class PaymentMethod:
+#     def process_payment(self,amount):
+#         raise NotImplementedError("Sub-class most implement Abstract Method")
+
+# class CreditCard(PaymentMethod):
+#     def process_payment(self,amount):
+#         return f"Processing {amount} via Credit Card."
+
+# class DebitCard(PaymentMethod):
+#     def process_payment(self,amount):
+#         return f"Processing {amount} via Debit Card."
+
+# class UPI(PaymentMethod):
+#     def process_payment(self,amount):
+#         return f"Processing {amount} via UPI."
+
+# class NetBanking(PaymentMethod):
+#     def process_payment(self,amount):
+#         return f"Processing {amount} via NetBanking ."    
+
+# def make_payment(payment_method,amount):
+#     return payment_method.process_payment(amount)
+
+# print("== Payment Method ==")
+
+# payments = [
+#     CreditCard(),
+#     DebitCard(),
+#     UPI(),
+#     NetBanking(),
+# ]
+
+# for payment in payments:
+#     print(make_payment(payment,1500))
+
+# magic method
+
+# class Ticket:
+#     def __init__(self,pnr,passenger_name):
+#         self.pnr = pnr
+#         self.passenger_name =passenger_name
+
+#     def __str__(self):
+#         return f"Ticket(pnr: {self.pnr}, Passenger: {self.passenger_name})"
+
+#     def __repr__(self):
+#             return f"Ticket(pnr: {self.pnr}, Passenger: {self.passenger_name})"
+
+#     def __eq__(self, other):
+#          if isinstance(other,Ticket):
+#               return self.pnr == other.pnr
+#          return False
+
+# print("== Ticket Magic Methods == ")
+
+# ticket1 = Ticket("1234567890","Apurva Thakur")
+# ticket2 = Ticket("1234567891","Janhavi Thakur")
+# ticket3 = Ticket("1234567890","Janhavi Thakur")
+
+# print(f"User-Friendly: {ticket1}")
+# print(f"Developer-Friendly: {repr(ticket2)}")
+# print(f"Ticket1 == Ticket2: {ticket1 == ticket2}")
+# print(f"Ticket1 == Ticket3: {ticket1 == ticket3}")
