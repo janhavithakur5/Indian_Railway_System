@@ -404,12 +404,293 @@
 
 # car = SmartCar()
 # car.start_trip()
-    
+
+
+# Vector 
+# class Vector:
+#     def __init__(self,x,y):
+#         self.x = x
+#         self.y = y
+
+#     def __add__(self, other):
+#         if not isinstance(other, Vector):
+#             raise TypeError("Can only add vector to vector")
+#         return Vector(self.x + other.x, self.y + other.y)
+
+#     def __str__(self):
+#         return f"({self.x},{self.y})"
+
+# try:
+#     v1 = Vector(2,3)
+#     v2 = Vector(4,1)
+#     print(v1 +v2)
+#     print(v1 + 10)
+# except TypeError as e:
+#     print("Error:",e)
+
+# from abc import ABC, abstractmethod
+# class Payment(ABC):
+#     @abstractmethod
+#     def make_Payment(self, amount):
+#         pass
+
+# class CreditCard(Payment):
+#     def make_payment(self, amount):
+#         if amount <= 0:
+#             raise ValueError("Invalid payment amount!")
+#         print(f"Paid ₹{amount} using Credit Card.")
+
+#     def process_payment(payment_method,amount):
+#         try:
+#             payment_method.make_Payment(amount)
+#         except Exception as e:
+#             print("Payment Failed:", e)
+
+# p= CreditCard()
+# process_payment(p,1000)
+# process_payment(p, -500)
+
+
+# from abc import ABC, abstractmethod
+
+# class Payment(ABC):
+#     @abstractmethod
+#     def make_payment(self, amount):
+#         pass
+
+
+# class CreditCard(Payment):
+#     def make_payment(self, amount):
+#         if amount <= 0:
+#             raise ValueError("Invalid payment amount!")
+#         print(f"Paid ₹{amount} using Credit Card.")
+
+
+# def process_payment(payment_method, amount):
+#     try:
+#         payment_method.make_payment(amount)
+#     except Exception as e:
+#         print("Payment Failed:", e)
+
+
+# p = CreditCard()
+
+# process_payment(p, 1000)
+# process_payment(p, -500)
+
+
+# factorial
+# def factorial(n):
+#    if n == 0:
+#      return 1
+#    return n * factorial(n - 1)
+
+# print(factorial(5))
+
+
+# Fibonacci 
+# def fibonacci(n):
+#     if n <= 1:
+#         return  n
+#     return fibonacci(n - 1) + fibonacci(n-2)
+# fibonacci(5)
+
+# print(fibonacci(5))
+
+
+# def sum_of_detais(n):
+#     if n  ==0:
+#         return 0
+#     return n % 10 +sum_of_detais(n // 10)
+# print(sum_of_detais(1234))
+
+# def is_palidrom(s):
+#     if s == s[::-1]:
+#         return "True"
+#     return "Failed"
+# print(is_palidrom("Janhavi"))
+# print(is_palidrom("radar"))
+
+# 1. Nessted if elif else with logistic operations
+
+# age = 25
+# income = 50000
+# credit_score = 700
+
+# if age < 18:
+#     print("Minor")
+# elif age >= 18 and age < 30:
+#     if income >= 40000 and credit_score > 650:
+#         print("Eligible for young adult loan")
+#     elif income < 40000 or credit_score <= 650:
+#         print("Not eligible for loan")
+#     else:
+#         print("Needs review")
+
+# else:
+#     print("Adult applicant")
+
+# 2. Nested loops with break
+# 6. looping through dictionsry with condition
+# student = {
+#     "Belle": 85,
+#     "Moana": 55,
+#     "Merinda": 95,
+#     "Mulan": 65
+# }
+
+# for name,score in student.items():
+#     if score < 60:
+#         print(f"{name} has failed")
+#     elif score >=90:
+#         print(f"{name} is outstanding")
+#     else:
+#         print(f"{name} passed")
+
+# 8. loop over list of dictionaries with multiple conditions
+# employees = [
+#     {"name": "Neha", "dept": "IT", "salary": 60000},
+#     {"name": "Murti", "dept": "HR", "salary": 40000},
+#     {"name": "Janhavi", "dept": "IT", "salary": 750000}
+# ]
+
+# for emp in employees:
+#     if emp["dept"] == "IT" and emp["salary"] > 50000:
+#         print(f"{emp['name']} is senior IT staff")
+#     elif emp["dept"] == "HR" or emp["salary"] < 50000:
+#          print(f"{emp['name']} is HR or Low salary")
+#     else:
+#         print(f"{emp['name']} is normal staff")
+
+# 9. Looping with enumerate and multiple conditions
+# fruits = ["apple","banana","cherry","watermelon","lichi","orange","date"]
+# for idx, fruit in enumerate(fruits):
+#     if idx % 2 == 0:
+#         print(f"even index fruit: {fruit}")
+#     else:
+#         print(f"Odd index fruit: {fruit} ")
+
+
+#  exception handling
+
+# class InvalidAgeError(Exception):
+#     pass
+
+# def register_voter(age):
+#     if age < 18:
+#         raise InvalidAgeError("Age must be 18 or above to register")
+#     print("Voter register successfully")
+
+# try:
+#     register_voter(19)
+# except InvalidAgeError as e:
+#     print("Register Failed: ", e) 
+
+# class NegativeValueError(Exception):
+#     def __init__(self,value,message="Negative values are not allowed"):
+#         self.value = value
+#         self.message = message
+#         super().__init__(f"{message}:{value}")
+
+# def square_root(x):
+#     if x < 0:
+#         raise NegativeValueError(x)
+#     return x ** 0.5
+
+# try:
+#     result = square_root(-25)
+# except NegativeValueError as e:
+#     print(f"Error: {e}, Value: {e.value}")
+
+
+# class BankingError(Exception):
+#     pass
+
+# class InsufficientFundError(BankingError):
+#     def __init__(self, balance, withdraw_amount):
+#         self.balance =  balance
+#         self.withdraw_amount = withdraw_amount
+#         super().__init__(f"Balance: ₹{balance} , Withdrawal: ₹{withdraw_amount}")
+
+# class InvalidAccountError(BankingError):
+#     pass
+
+# def withdraw(balance, amount):
+#     if balance < amount:
+#         raise InsufficientFundError(balance,amount)
+#     print("Withdrawal Successful")
+
+# try:
+#     withdraw(500, 2000)
+# except BankingError as e:
+#     print("Bank Error:", e)
+
+
+# import logging
+
+# logging.basicConfig(level=logging.ERROR)
+
+# class FileProcessingError(Exception):
+#     def __init__(self, filename,msg):
+#         self.filename = filename
+#         super().__init__(f"{msg} | File: {filename}")
+
+# def process_file(name):
+#     try:
+#         with open(name, 'r') as f:
+#             return f.read()
+#     except FileNotFoundError as e:
+#         logging.error(f"File not found: {name}")
+#         raise FileProcessingError(name, "Unable to process file") from e
+
+# try:
+#     process_file("data.txt")
+# except FileProcessingError as e:
+#     print("Caught custom exception:", e)
+
+
+# class EcommerceError(Exception): pass
+# class PaymentFailedError(EcommerceError): pass
+# class OutOfStockError(EcommerceError): pass
+# class InvalidCouponError(EcommerceError): pass
+
+# def place_order(item,stock,coupon=None):
+#     if stock <=0:
+#         raise OutOfStockError(f"{item}is out of stock")
+#     if coupon and coupon != "DISCOUNT50":
+#         raise InvalidCouponError(f"coupon {coupon} is invalid")
+#     if not process_payment():
+#         raise PaymentFailedError("Payment could not be completed")
+#     print("Order placed successfully!")
+
+# def process_payment():
+#     import random 
+#     return random.choice([True, False])
+
+# try:
+#     place_order("Laptop", stock=10, coupon="SAVE20")
+# except EcommerceError as e:
+#     print("Order Error: ", e)
+
+# class ValidationError(Exception): pass
+# class MissingFieldError(ValidationError): pass
+# class InvalidEmailError(ValidationError): pass
+
+# def validate_user(user):
+#     errors = []
+#     if not user.get("name"):
+#         errors.append(MissingFieldError("Missing name"))
+#     if "@" not in user.get("email",""):
+#         errors.append(InvalidEmailError("Invalid email format"))
+#     if errors:
+#         raise ExceptionGroup("Validation failed", errors)
+
+# try:
+#     validate_user({"email": "userexample.com"})
+# except* MissingFieldError as e:
+#     print("Missing field Error:", e)
+# except* InvalidEmailError as e:
+#     print("Invalid email errors: ", e)
 
 
 
-    
-
-
-
-  
